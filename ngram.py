@@ -71,7 +71,15 @@ async def progress_report(progress, total, done_event):
         await asyncio.sleep(1.0)
         if done_event.is_set():
             break
-         
+
+def merge_dictionaries(first,second):
+    merged = first
+    for key, val in second.items():
+        if key in merged:
+            merged[key] += val
+        else:
+            merged[key] = val
+    return merged         
 
 async def main():
     loop = asyncio.get_running_loop()
@@ -104,7 +112,8 @@ async def main():
     done_flag.set()
     await reporter
 
-
+    fin_result = functools.reduce(merge_dictionaries, results)
+    print(fin_result["Aardvark"])
 
     end = time.time()
 
